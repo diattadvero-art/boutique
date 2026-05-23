@@ -1,0 +1,171 @@
+{% extends "boutique/base.html" %}
+
+{% block title %}Tableau de bord{% endblock %}
+
+{% block content %}
+<style>
+    .dashboard-container {
+        max-width: 1000px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        font-family: 'Segoe UI', sans-serif;
+    }
+    .dashboard-title {
+        font-size: 1.75rem;
+        color: #2c3e50;
+        margin-bottom: 1.5rem;
+        border-bottom: 2px solid #ecf0f1;
+        padding-bottom: 0.5rem;
+        text-align: center;
+    }
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+    .card {
+        background: #fff;
+        border-radius: 10px;
+        padding: 1.5rem;
+        text-align: center;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.06);
+    }
+    .card-icon {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
+    .card-value {
+        font-size: 1.75rem;
+        font-weight: bold;
+        margin-bottom: 0.25rem;
+    }
+    .card-label {
+        font-size: 0.85rem;
+        color: #7f8c8d;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    .card-blue { border-top: 4px solid #3498db; }
+    .card-blue .card-value { color: #3498db; }
+    .card-green { border-top: 4px solid #27ae60; }
+    .card-green .card-value { color: #27ae60; }
+    .card-orange { border-top: 4px solid #f39c12; }
+    .card-orange .card-value { color: #f39c12; }
+    .card-purple { border-top: 4px solid #9b59b6; }
+    .card-purple .card-value { color: #9b59b6; }
+    .card-red { border-top: 4px solid #e74c3c; }
+    .card-red .card-value { color: #e74c3c; }
+    .card-teal { border-top: 4px solid #1abc9c; }
+    .card-teal .card-value { color: #1abc9c; }
+
+    .recent-table {
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.06);
+        overflow: hidden;
+    }
+    .recent-title {
+        padding: 1rem 1.5rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #2c3e50;
+        border-bottom: 1px solid #eef2f3;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    th {
+        background-color: #34495e;
+        color: white;
+        padding: 12px 16px;
+        text-align: center;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+    }
+    td {
+        padding: 12px 16px;
+        text-align: center;
+        border-bottom: 1px solid #eef2f3;
+        font-size: 0.9rem;
+    }
+    tbody tr:nth-child(even) { background-color: #f8f9fa; }
+    tbody tr:hover { background-color: #f1f3f5; }
+    .price-cell { color: #2e7d32; font-weight: bold; }
+</style>
+
+<div class="dashboard-container">
+    <h1 class="dashboard-title">📊 Tableau de bord</h1>
+
+    <!-- Cartes statistiques -->
+    <div class="cards">
+        <div class="card card-blue">
+            <div class="card-icon">📦</div>
+            <div class="card-value">{{ total_articles }}</div>
+            <div class="card-label">Total Articles</div>
+        </div>
+        <div class="card card-green">
+            <div class="card-icon">🏷️</div>
+            <div class="card-value">{{ total_stock }}</div>
+            <div class="card-label">Total Stock</div>
+        </div>
+        <div class="card card-orange">
+            <div class="card-icon">💰</div>
+            <div class="card-value">{{ prix_moyen }} FCFA</div>
+            <div class="card-label">Prix Moyen</div>
+        </div>
+        <div class="card card-purple">
+            <div class="card-icon">📈</div>
+            <div class="card-value">{{ prix_max }} FCFA</div>
+            <div class="card-label">Prix Maximum</div>
+        </div>
+        <div class="card card-teal">
+            <div class="card-icon">📉</div>
+            <div class="card-value">{{ prix_min }} FCFA</div>
+            <div class="card-label">Prix Minimum</div>
+        </div>
+        <div class="card card-red">
+            <div class="card-icon">⚠️</div>
+            <div class="card-value">{{ articles_rupture }}</div>
+            <div class="card-label">Rupture de Stock</div>
+        </div>
+    </div>
+
+    <!-- Articles récents -->
+    <div class="recent-table">
+        <div class="recent-title">🕐 Articles récents</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Prix</th>
+                    <th>Mesure</th>
+                    <th>Stock</th>
+                    <th>Détails</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for article in articles_recents %}
+                    <tr>
+                        <td>{{ article.nom }}</td>
+                        <td class="price-cell">{{ article.prix }} FCFA</td>
+                        <td>{{ article.mesure }}</td>
+                        <td>{{ article.stock }}</td>
+                        <td>
+                            <a href="{% url 'detail_article' article.pk %}"
+                               style="background-color: #34495e; color: white; padding: 4px 10px; border-radius: 4px; text-decoration: none; font-size: 0.85rem;">
+                               Détails
+                            </a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="5">Aucun article disponible.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
